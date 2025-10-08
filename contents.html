@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contents Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="RAMM logo" href="RAMM logo.ico">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="contents.html">Contents</a> |
+    <a href="index.html" id="logout">Log Out</a>
+    </nav>
+    <script>
+    document.getElementById('logout').addEventListener('click', function() {
+        localStorage.removeItem('loggedIn');
+    });
+    </script>
+    <main>
+        <h1>Contents</h1>
+        <p>Welcome! You are now logged in. Here is the contents page.</p>
+        <ul>
+            <li><a href="content1.html">Photos and Videos</a></li>
+            <li><a href="content2.html">Members Database</a></li>
+            <li><a href="content3.html">Downloadable Music Sheets</a></li>
+        </ul>
+        
+    
+        </ul>
+    </main>
+</body>
+</html>

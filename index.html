@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - 2 Page Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+    // Redirect to contents page if already logged in
+    if (localStorage.getItem('loggedIn') === 'true') {
+        window.location.href = 'contents.html';
+    }
+    </script>
+     <link rel="icon" type="RAMM logo" href="RAMM logo.ico">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a>
+    </nav>
+    <main>
+        <h1>Welcome to the Regina Angelorum Music Ministry Landing Page</h1>
+        <p>This is the main page of your 2-page website.</p>
+    <main>
+        <h1>Login</h1>
+        <form class="login-form" id="loginForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+            <button type="submit">Log In</button>
+        </form>
+
+        <hr>
+        <a href="#" id="showCreateAccount">Create Account</a>
+        <div id="createAccountSection" style="display:none;">
+            <h2>Create Account</h2>
+            <form id="createAccountForm">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+                <br><br>
+                <label for="name">First Name:</label> 
+                <input type="email" id="email" name="email" required>
+                <br><br>
+                <label for="name">Last Name:</label>
+                <input type="email" id="email" name="email" required>
+                <br><br>
+            
+                
+                <button type="submit">Create Account</button>
+            </form>
+            <!-- Download CSV button removed -->
+        </div>
+        <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate successful login
+            localStorage.setItem('loggedIn', 'true');
+            window.location.href = 'contents.html';
+        });
+
+        document.getElementById('showCreateAccount').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('createAccountSection').style.display = 'block';
+            document.getElementById('showCreateAccount').style.display = 'none';
+        });
+
+        document.getElementById('createAccountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            alert('Account created for ' + email);
+            document.getElementById('createAccountForm').reset();
+        });
+        </script>
+    </main>
